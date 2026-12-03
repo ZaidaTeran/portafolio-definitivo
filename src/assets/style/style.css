@@ -1,0 +1,396 @@
+:root {
+    color-scheme: light;
+    --ink: #172a3a;
+    --muted: #627481;
+    --accent: #3b82f6;
+    --accent-dark: #1d4ed8;
+    --surface: #ffffff;
+    --soft: #f3f7f8;
+    --line: #dfe8eb;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background:var(--soft) ;
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Encabezado y barra de navegación */
+header {
+    padding: 20px max(5vw, 24px);
+    background: var(--surface);
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.navbar {
+    padding: 12px max(5vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    background: var(--accent-dark);
+}
+
+.navbar a {
+    color: #ffffff;
+    font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+    font-weight: 600;
+    transition: color 160ms ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    color: #bfdbfe;
+}
+
+/* Hero (alargado hacia abajo con padding y min-height) */
+.hero {
+    min-height: 42.5vh;
+    padding: 170px 24px 190px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #ffffff;
+    text-align: center;
+    background: #123248 url("../images/web.1.jpg") center 48% / cover no-repeat;
+}
+
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(110deg, rgb(9 28 45 / 82%), rgb(9 38 57 / 54%));
+}
+
+.hero-content {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#hero-title {
+    margin: 0;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.location {
+    margin: 18px 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(255 255 255 / 92%);
+    font-size: clamp(1.25rem, 1.4vw, 1.5rem);
+}
+
+.location svg {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+/* Botones */
+.button {
+    min-height: 46px;
+    padding: 12px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    color: #ffffff;
+    background: rgb(31, 31, 150);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+    background: var(--accent-dark);
+}
+
+/* Servicios */
+main {
+    max-width: 1280px;
+    width: 95%;
+    margin: 16px auto 24px; /* Menos espacio arriba (8px) */
+    padding: 16px 40px 36px; /* Menos relleno arriba (16px) */
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(78, 63, 63, 0.12);
+}
+
+main h2 {
+    margin-top: -18; /* Evita que el título empuje hacia abajo */
+}
+
+.services {
+    padding: 80px clamp(18px, 5vw, 68px);
+    background: var(--surface);
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.section-heading {
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.section-heading h2,
+.contact > h2 {
+    margin: 0;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.service-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.service-card {
+    text-align: center;
+    border-radius: 12px;
+}
+
+.service-card h3 {
+    margin: 0 0 16px;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: rgb(74, 120, 199);
+    
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #246ee4;
+    color: #ffffff;
+}
+
+.service-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.service-icon-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.service-icon-pair svg {
+    width: 32px;
+    height: 32px;
+}
+
+.service-card p {
+    max-width: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Contacto y formulario */
+.contact {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px clamp(18px, 5vw, 54px) 20px;
+}
+
+.contact > h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.25rem;
+    display: grid;
+    gap: 18px;
+    border-radius: 12px;
+    background: rgb(156, 154, 154);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 25px rgba(23, 42, 58, 0.06);
+}
+
+.contact-form > p {
+    margin: 0;
+    color: var(--accent-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.contact-form label {
+    display: grid;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #acb4bf;
+    border-radius: 6px;
+    outline: none;
+    color: var(--ink);
+    background: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 16%);
+}
+
+.contact-form .button {
+    justify-self: end;
+    padding: 13px 28px;
+    font-size: 1.45rem;
+}
+
+/* Pie de página */
+.site-footer {
+    padding-bottom: 10px;
+    background: var(--soft);
+    color: var(--muted);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* Responsivo */
+@media (max-width: 760px) {
+    .hero {
+        min-height: 460px;
+        padding: 110px 20px 130px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        gap: 20px;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
